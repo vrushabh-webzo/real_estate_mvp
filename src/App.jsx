@@ -3,7 +3,6 @@ import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import { FavoritesProvider } from './context/FavoritesContext';
 import { useLenisScroll } from './hooks/useLenisScroll';
-import { useScrollProgress } from './hooks/useScrollEffects';
 import LoadingScreen from './components/common/LoadingScreen';
 import Navbar from './components/navigation/Navbar';
 import SearchOverlay from './components/navigation/SearchOverlay';
@@ -40,7 +39,6 @@ function ScrollToTop() {
 
 function AppShell() {
   useLenisScroll();
-  const { progress } = useScrollProgress();
   const location = useLocation();
   const [searchOpen, setSearchOpen] = useState(false);
   const [inquiryProperty, setInquiryProperty] = useState(undefined);
@@ -51,12 +49,6 @@ function AppShell() {
     <>
       <ScrollToTop />
       <LoadingScreen />
-
-      <div
-        className="fixed top-0 left-0 w-full h-0.5 bg-champagne origin-left z-[120] pointer-events-none"
-        style={{ transform: `scaleX(${progress})` }}
-        aria-hidden="true"
-      />
 
       <Navbar
         onOpenSearch={() => setSearchOpen(true)}

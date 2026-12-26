@@ -43,7 +43,7 @@ export default function Navbar({ onOpenSearch, onOpenInquiry }) {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-[1] transition-all duration-500 ease-editorial ${
+        className={`fixed top-0 left-0 right-0 z-[9999] transition-all duration-500 ease-editorial ${
           isSolid
             ? 'py-3 bg-alabaster/90 backdrop-blur-xl text-charcoal border-b border-charcoal/10 shadow-[0_12px_40px_rgba(24,33,29,0.08)]'
             : 'py-4 bg-gradient-to-b from-obsidian/70 via-obsidian/25 to-transparent text-ivory'
@@ -92,7 +92,7 @@ export default function Navbar({ onOpenSearch, onOpenInquiry }) {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 6 }}
                     transition={{ duration: 0.2 }}
-                    className="absolute top-[calc(100%+14px)] -left-4 min-w-[260px] rounded-2xl bg-alabaster/95 backdrop-blur-xl text-charcoal border border-charcoal/10 p-2.5 shadow-[0_24px_60px_rgba(24,33,29,0.18)] z-[2]"
+                    className="absolute top-[calc(100%+14px)] -left-4 min-w-[260px] rounded-2xl bg-alabaster/95 backdrop-blur-xl text-charcoal border border-charcoal/10 p-2.5 shadow-[0_24px_60px_rgba(24,33,29,0.18)] z-[10000]"
                   >
                     {PORTFOLIO_LINKS.map((item) => (
                       <Link
@@ -146,7 +146,7 @@ export default function Navbar({ onOpenSearch, onOpenInquiry }) {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 6 }}
                     transition={{ duration: 0.2 }}
-                    className="absolute top-[calc(100%+14px)] -left-4 min-w-[260px] rounded-2xl bg-alabaster/95 backdrop-blur-xl text-charcoal border border-charcoal/10 p-2.5 shadow-[0_24px_60px_rgba(24,33,29,0.18)] z-[2]"
+                    className="absolute top-[calc(100%+14px)] -left-4 min-w-[260px] rounded-2xl bg-alabaster/95 backdrop-blur-xl text-charcoal border border-charcoal/10 p-2.5 shadow-[0_24px_60px_rgba(24,33,29,0.18)] z-[10000]"
                   >
                     {STUDIO_LINKS.map((item) => (
                       <Link
@@ -235,7 +235,7 @@ export default function Navbar({ onOpenSearch, onOpenInquiry }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="md:hidden fixed inset-0 top-[64px] z-[1] bg-alabaster/98 backdrop-blur-xl text-charcoal px-6 pt-7 pb-10 overflow-y-auto flex flex-col justify-between gap-8"
+            className="md:hidden fixed inset-0 top-[64px] z-[9998] bg-alabaster/98 backdrop-blur-xl text-charcoal px-6 pt-7 pb-10 overflow-y-auto flex flex-col justify-between gap-8"
           >
             <div className="grid gap-4">
               {[
