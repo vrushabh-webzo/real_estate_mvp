@@ -43,25 +43,29 @@ export default function Navbar({ onOpenSearch, onOpenInquiry }) {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-[80] transition-all duration-500 ease-editorial border-b ${
+        className={`fixed top-0 left-0 right-0 z-[1] transition-all duration-500 ease-editorial ${
           isSolid
-            ? 'py-3.5 bg-alabaster/95 backdrop-blur-md text-charcoal border-charcoal/10 shadow-[0_8px_30px_rgba(24,33,29,0.05)]'
-            : 'py-5 bg-obsidian/25 backdrop-blur-[3px] text-ivory border-ivory/10'
+            ? 'py-3 bg-alabaster/90 backdrop-blur-xl text-charcoal border-b border-charcoal/10 shadow-[0_12px_40px_rgba(24,33,29,0.08)]'
+            : 'py-4 bg-gradient-to-b from-obsidian/70 via-obsidian/25 to-transparent text-ivory'
         }`}
       >
-        <div className="container-editorial flex items-center justify-between gap-6">
+        <div className="container-editorial flex items-center justify-between gap-5">
           {/* Brand */}
           <Link
             to="/"
-            className="inline-flex items-center gap-3 font-serif text-[1.55rem] tracking-[0.22em] font-medium"
+            className="group inline-flex items-center gap-3 font-serif text-[1.42rem] tracking-[0.19em] font-medium"
           >
-            <span className="w-2 h-2 bg-champagne rotate-45 inline-block" />
+            <span className="relative w-2.5 h-2.5 bg-champagne rotate-45 inline-block transition-transform duration-500 group-hover:rotate-[135deg]" />
             <span>AURELIA</span>
           </Link>
 
           {/* Desktop Navigation */}
           <nav
-            className="hidden md:flex items-center gap-8 text-[0.78rem] font-medium tracking-[0.14em] uppercase"
+            className={`hidden md:flex items-center gap-1.5 rounded-full px-2 py-1.5 text-[0.72rem] font-semibold tracking-[0.12em] uppercase border transition-colors duration-500 ${
+              isSolid
+                ? 'border-charcoal/8 bg-charcoal/[0.035]'
+                : 'border-ivory/15 bg-obsidian/20 backdrop-blur-md'
+            }`}
             aria-label="Primary Navigation"
           >
             {/* Residences Dropdown */}
@@ -73,7 +77,7 @@ export default function Navbar({ onOpenSearch, onOpenInquiry }) {
               <button
                 type="button"
                 onClick={() => setOpenDropdown(openDropdown === 'portfolio' ? null : 'portfolio')}
-                className="inline-flex items-center gap-1.5 tracking-inherit uppercase font-inherit"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full transition-colors hover:bg-white/10 tracking-inherit uppercase font-inherit"
               >
                 <span className={`nav-underline ${pathname.startsWith('/properties') ? 'is-active' : ''}`}>
                   Residences
@@ -88,16 +92,16 @@ export default function Navbar({ onOpenSearch, onOpenInquiry }) {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 6 }}
                     transition={{ duration: 0.2 }}
-                    className="absolute top-[calc(100%+14px)] -left-4 min-w-[240px] bg-alabaster text-charcoal border border-charcoal/10 p-3 shadow-2xl z-[95]"
+                    className="absolute top-[calc(100%+14px)] -left-4 min-w-[260px] rounded-2xl bg-alabaster/95 backdrop-blur-xl text-charcoal border border-charcoal/10 p-2.5 shadow-[0_24px_60px_rgba(24,33,29,0.18)] z-[2]"
                   >
                     {PORTFOLIO_LINKS.map((item) => (
                       <Link
                         key={item.label}
                         to={item.to}
-                        className="flex items-center justify-between px-3 py-2.5 text-[0.82rem] tracking-[0.06em] normal-case hover:bg-ivory hover:text-olive transition-colors"
+                        className="group flex items-center justify-between rounded-xl px-3 py-3 text-[0.82rem] tracking-[0.06em] normal-case hover:bg-olive hover:text-ivory transition-all duration-300"
                       >
                         <span>{item.label}</span>
-                        <span className="text-[0.7rem] text-champagne">{item.tag}</span>
+                        <span className="text-[0.68rem] text-champagne group-hover:text-ivory/80">{item.tag}</span>
                       </Link>
                     ))}
                   </motion.div>
@@ -107,7 +111,7 @@ export default function Navbar({ onOpenSearch, onOpenInquiry }) {
 
             <NavLink
               to="/virtual-tour"
-              className={({ isActive }) => `nav-underline ${isActive ? 'is-active' : ''}`}
+              className={({ isActive }) => `rounded-full px-3 py-2 nav-underline ${isActive ? 'is-active bg-white/10' : 'hover:bg-white/10'} transition-colors`}
             >
               3D Experience
             </NavLink>
@@ -121,7 +125,7 @@ export default function Navbar({ onOpenSearch, onOpenInquiry }) {
               <button
                 type="button"
                 onClick={() => setOpenDropdown(openDropdown === 'studio' ? null : 'studio')}
-                className="inline-flex items-center gap-1.5 tracking-inherit uppercase font-inherit"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full transition-colors hover:bg-white/10 tracking-inherit uppercase font-inherit"
               >
                 <span
                   className={`nav-underline ${
@@ -142,13 +146,13 @@ export default function Navbar({ onOpenSearch, onOpenInquiry }) {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 6 }}
                     transition={{ duration: 0.2 }}
-                    className="absolute top-[calc(100%+14px)] -left-4 min-w-[240px] bg-alabaster text-charcoal border border-charcoal/10 p-3 shadow-2xl z-[95]"
+                    className="absolute top-[calc(100%+14px)] -left-4 min-w-[260px] rounded-2xl bg-alabaster/95 backdrop-blur-xl text-charcoal border border-charcoal/10 p-2.5 shadow-[0_24px_60px_rgba(24,33,29,0.18)] z-[2]"
                   >
                     {STUDIO_LINKS.map((item) => (
                       <Link
                         key={item.to}
                         to={item.to}
-                        className="flex items-center justify-between px-3 py-2.5 text-[0.82rem] tracking-[0.06em] normal-case hover:bg-ivory hover:text-olive transition-colors"
+                        className="flex items-center justify-between rounded-xl px-3 py-3 text-[0.82rem] tracking-[0.06em] normal-case hover:bg-olive hover:text-ivory transition-all duration-300"
                       >
                         <span>{item.label}</span>
                       </Link>
@@ -160,19 +164,23 @@ export default function Navbar({ onOpenSearch, onOpenInquiry }) {
 
             <NavLink
               to="/contact"
-              className={({ isActive }) => `nav-underline ${isActive ? 'is-active' : ''}`}
+              className={({ isActive }) => `rounded-full px-3 py-2 nav-underline ${isActive ? 'is-active bg-white/10' : 'hover:bg-white/10'} transition-colors`}
             >
               Contact
             </NavLink>
           </nav>
 
           {/* Right Action Cluster */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-1.5">
             <button
               type="button"
               onClick={onOpenSearch}
               aria-label="Search portfolio"
-              className="inline-flex items-center justify-center w-9 h-9"
+              className={`inline-flex items-center justify-center w-9 h-9 rounded-full border transition-all duration-300 hover:-translate-y-0.5 ${
+                isSolid
+                  ? 'border-charcoal/10 hover:border-olive/30 hover:bg-olive hover:text-ivory'
+                  : 'border-ivory/20 bg-ivory/5 hover:border-champagne hover:bg-champagne hover:text-obsidian'
+              }`}
             >
               <Search size={18} />
             </button>
@@ -180,11 +188,15 @@ export default function Navbar({ onOpenSearch, onOpenInquiry }) {
             <Link
               to="/favorites"
               aria-label={`Saved properties (${favoriteIds.length})`}
-              className="relative inline-flex items-center justify-center w-9 h-9"
+              className={`relative inline-flex items-center justify-center w-9 h-9 rounded-full border transition-all duration-300 hover:-translate-y-0.5 ${
+                isSolid
+                  ? 'border-charcoal/10 hover:border-olive/30 hover:bg-olive hover:text-ivory'
+                  : 'border-ivory/20 bg-ivory/5 hover:border-champagne hover:bg-champagne hover:text-obsidian'
+              }`}
             >
               <Heart size={18} />
               {favoriteIds.length > 0 && (
-                <span className="absolute top-0.5 right-0 min-w-[16px] h-4 px-1 rounded-full bg-champagne text-obsidian text-[0.62rem] font-bold inline-flex items-center justify-center">
+                <span className="absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full border-2 border-alabaster bg-champagne text-obsidian text-[0.58rem] font-bold inline-flex items-center justify-center">
                   {favoriteIds.length}
                 </span>
               )}
@@ -193,7 +205,11 @@ export default function Navbar({ onOpenSearch, onOpenInquiry }) {
             <button
               type="button"
               onClick={() => onOpenInquiry(null)}
-              className={`hidden md:inline-flex ${isSolid ? 'btn-primary' : 'btn-outline-light'} !px-5 !py-2.5 !text-[0.7rem]`}
+              className={`hidden md:inline-flex items-center justify-center gap-2 !px-5 !py-2.5 ml-1 rounded-full text-[0.68rem] font-semibold tracking-[0.12em] uppercase border transition-all duration-300 hover:-translate-y-0.5 ${
+                isSolid
+                  ? 'border-olive bg-olive text-ivory hover:bg-charcoal'
+                  : 'border-champagne/70 bg-champagne text-obsidian hover:bg-ivory hover:border-ivory'
+              }`}
             >
               <span>Inquire</span>
               <ArrowUpRight size={14} />
@@ -219,7 +235,7 @@ export default function Navbar({ onOpenSearch, onOpenInquiry }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="md:hidden fixed inset-0 top-[74px] z-[75] bg-ivory text-charcoal px-6 pt-8 pb-12 overflow-y-auto flex flex-col justify-between gap-8"
+            className="md:hidden fixed inset-0 top-[64px] z-[1] bg-alabaster/98 backdrop-blur-xl text-charcoal px-6 pt-7 pb-10 overflow-y-auto flex flex-col justify-between gap-8"
           >
             <div className="grid gap-4">
               {[
@@ -235,7 +251,7 @@ export default function Navbar({ onOpenSearch, onOpenInquiry }) {
                 <Link
                   key={link.to}
                   to={link.to}
-                  className="font-serif text-[1.85rem] pb-3 border-b border-charcoal/10 flex items-center justify-between"
+                  className="font-serif text-[1.65rem] py-3 px-3 rounded-2xl hover:bg-olive hover:text-ivory transition-all duration-300 border-b border-charcoal/8 flex items-center justify-between"
                 >
                   <span>{link.label}</span>
                   <ArrowUpRight size={18} className="text-champagne" />

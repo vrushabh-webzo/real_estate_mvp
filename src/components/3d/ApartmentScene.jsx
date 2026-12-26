@@ -579,14 +579,17 @@ export default function ApartmentScene({
         dpr={[1, 2]}
         gl={{
           antialias: true,
+          alpha: false,
+          powerPreference: 'high-performance',
           toneMapping: THREE.ACESFilmicToneMapping,
-          toneMappingExposure: 1.05
+          toneMappingExposure: isEvening ? 1.12 : 1.18
         }}
         camera={{ position: activeRoom.position, fov: 46, near: 0.1, far: 120 }}
         className="w-full h-full"
         style={{ background: mood.bg }}
       >
         <color attach="background" args={[mood.bg]} />
+        <fog attach="fog" args={[mood.bg, 18, 42]} />
         <ambientLight intensity={mood.ambientIntensity * 0.75} />
         <directionalLight
           castShadow

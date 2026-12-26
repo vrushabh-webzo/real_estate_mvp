@@ -112,13 +112,13 @@ export default function VirtualTourPage({ onOpenInquiry }) {
     <PageTransition>
       <div className="bg-obsidian text-ivory min-h-screen pt-24">
         {/* Header Bar */}
-        <div className="container-editorial pb-6">
+        <div className="container-editorial pb-7">
           <div className="flex flex-wrap justify-between items-end gap-5">
             <div>
               <div className="eyebrow mb-2.5">
                 Interactive 3D Spatial Studio · Three.js &amp; R3F
               </div>
-              <h1 className="display-section text-[clamp(2rem,4vw,3.2rem)]">
+              <h1 className="display-section text-[clamp(2rem,4vw,3.2rem)] text-balance">
                 The Aurelia Sky Residence — 3D Tour
               </h1>
             </div>
@@ -164,10 +164,12 @@ export default function VirtualTourPage({ onOpenInquiry }) {
         <div className="container-editorial pb-12">
           <div
             ref={viewerContainerRef}
-            className={`relative border border-ivory/15 bg-[#141B18] overflow-hidden ${
+            className={`relative border border-ivory/20 bg-[#141B18] overflow-hidden shadow-[0_32px_90px_rgba(0,0,0,0.38)] ${
               isFullscreen ? 'h-screen' : 'h-[clamp(440px,68vh,720px)]'
             }`}
           >
+            <div className="pointer-events-none absolute inset-0 z-[1] shadow-[inset_0_0_100px_rgba(0,0,0,0.34)]" />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 z-[1] bg-gradient-to-t from-obsidian/55 to-transparent" />
             {!webglSupported ? (
               <div className="h-full flex flex-col items-center justify-center p-8 text-center">
                 <h2 className="display-sub mb-2.5">
