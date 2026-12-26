@@ -1,16 +1,35 @@
-# React + Vite
+# Aurelia Estates
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A real estate website built with React, Vite, Tailwind CSS and React Three Fiber.
 
-Currently, two official plugins are available:
+![Home page on mobile](docs/home-mobile.png)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Property search, filters and sorting, saved in the URL
+- Saved properties (stored in the browser)
+- 3D virtual tour
+- Projects, services, about and contact pages
+- Enquiry forms with validation
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Setup
 
-## Expanding the ESLint configuration
+```bash
+npm install
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+To send forms, copy `.env.example` to `.env` and set `VITE_FORM_ENDPOINT`. Without it, forms run in demo mode and send nothing.
+
+## Scripts
+
+- `npm run build`: production build
+- `npm run lint`: ESLint
+- `npm test`: tests
+
+## Folders
+
+- `src/pages`: one file per page
+- `src/components`: UI parts grouped by feature
+- `src/data`: property and project content
+- `src/utils`: filters, validation and form sending

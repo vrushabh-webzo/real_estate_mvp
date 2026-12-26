@@ -1,3 +1,4 @@
+import { toggleId } from '../utils/toggleId';
 import { createContext, useContext, useEffect, useState } from 'react';
 
 const FavoritesContext = createContext(null);
@@ -22,12 +23,11 @@ export function FavoritesProvider({ children }) {
   }, [favoriteIds]);
 
   const toggleFavorite = (id) => {
-    setFavoriteIds((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-    );
+    setFavoriteIds((prev) => toggleId(prev, id));
   };
 
-  const isFavorite = (id) => favoriteIds.includes(id);
+  const favoriteSet = new Set(favoriteIds);
+  const isFavorite = (id) => favoriteSet.has(id);
 
   const clearFavorites = () => setFavoriteIds([]);
 
@@ -40,6 +40,7 @@ export function FavoritesProvider({ children }) {
   );
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useFavorites() {
   const ctx = useContext(FavoritesContext);
   if (!ctx) {

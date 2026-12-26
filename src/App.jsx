@@ -4,22 +4,22 @@ import { AnimatePresence } from 'framer-motion';
 import { FavoritesProvider } from './context/FavoritesContext';
 import { useLenisScroll } from './hooks/useLenisScroll';
 import LoadingScreen from './components/common/LoadingScreen';
-import Navbar from './components/navigation/Navbar';
-import SearchOverlay from './components/navigation/SearchOverlay';
+import Navbar from './components/layout/Navbar';
+import SearchOverlay from './components/layout/SearchOverlay';
 import Footer from './components/layout/Footer';
-import PrivateViewingModal from './components/PrivateViewingModal';
+import PrivateViewingModal from './components/common/PrivateViewingModal';
 
-const HomePage = lazy(() => import('./pages/Home/HomePage'));
-const PropertiesPage = lazy(() => import('./pages/Properties/PropertiesPage'));
-const PropertyDetailsPage = lazy(() => import('./pages/PropertyDetails/PropertyDetailsPage'));
-const VirtualTourPage = lazy(() => import('./pages/VirtualTour/VirtualTourPage'));
-const ProjectsPage = lazy(() => import('./pages/Projects/ProjectsPage'));
-const ProjectDetailsPage = lazy(() => import('./pages/ProjectDetails/ProjectDetailsPage'));
-const AboutPage = lazy(() => import('./pages/About/AboutPage'));
-const ServicesPage = lazy(() => import('./pages/Services/ServicesPage'));
-const ContactPage = lazy(() => import('./pages/Contact/ContactPage'));
-const FavoritesPage = lazy(() => import('./pages/Favorites/FavoritesPage'));
-const NotFoundPage = lazy(() => import('./pages/NotFound/NotFoundPage'));
+const HomePage = lazy(() => import('./pages/HomePage'));
+const PropertiesPage = lazy(() => import('./pages/PropertiesPage'));
+const PropertyDetailsPage = lazy(() => import('./pages/PropertyDetailsPage'));
+const VirtualTourPage = lazy(() => import('./pages/VirtualTourPage'));
+const ProjectsPage = lazy(() => import('./pages/ProjectsPage'));
+const ProjectDetailsPage = lazy(() => import('./pages/ProjectDetailsPage'));
+const AboutPage = lazy(() => import('./pages/AboutPage'));
+const ServicesPage = lazy(() => import('./pages/ServicesPage'));
+const ContactPage = lazy(() => import('./pages/ContactPage'));
+const FavoritesPage = lazy(() => import('./pages/FavoritesPage'));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
 function RouteFallback() {
   return (
